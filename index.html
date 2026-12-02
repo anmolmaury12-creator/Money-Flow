@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Money Flow - Task & Earn</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; margin: 0; padding: 0; }
+    body { background: #f4f6fb; color: #1e293b; padding: 16px; max-width: 480px; margin: auto; }
+    .header { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; padding: 20px; border-radius: 16px; margin-bottom: 16px; }
+    .header h1 { font-size: 22px; margin-bottom: 4px; }
+    .wallet { background: #fff; padding: 16px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .points { font-size: 24px; font-weight: 700; color: #16a34a; }
+    .card { background: #fff; padding: 16px; border-radius: 14px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .card h3 { font-size: 16px; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: #64748b; margin-bottom: 12px; }
+    .btn { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 600; width: 100%; cursor: pointer; }
+    .btn:disabled { background: #94a3b8; }
+    input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 10px; }
+    .msg { font-size: 13px; color: #16a34a; margin-top: 8px; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>💸 Money Flow</h1>
+    <p>Daily tasks poore karein aur points kamayein</p>
+  </div>
+
+  <div class="wallet">
+    <div>
+      <small>Aapka Balance</small>
+      <div class="points"><span id="pts">500</span> Pts</div>
+    </div>
+    <div>
+      <small>Value (100 Pts = ₹1)</small>
+      <div style="font-weight:700;">₹<span id="inr">5.00</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Task 1: Daily Check-in Bonus</h3>
+    <p>Aaj ka free bonus claim karein (+200 Points)</p>
+    <button class="btn" id="t1" onclick="completeTask('t1', 200)">Claim 200 Points</button>
+  </div>
+
+  <div class="card">
+    <h3>Task 2: Telegram Channel Join</h3>
+    <p>Hamare official channel se judkar bonus payein (+500 Points)</p>
+    <button class="btn" id="t2" onclick="completeTask('t2', 500)">Complete Task (+500 Pts)</button>
+  </div>
+
+  <div class="card">
+    <h3>Task 3: 1-Minute Video Dekhein</h3>
+    <p>Sponsor video poora dekhein aur points payein (+300 Points)</p>
+    <button class="btn" id="t3" onclick="completeTask('t3', 300)">Watch & Earn (+300 Pts)</button>
+  </div>
+
+  <div class="card">
+    <h3>UPI Withdrawal (Min. 2000 Pts)</h3>
+    <p>Apna UPI ID daalein aur withdrawal request bhejein</p>
+    <input type="text" id="upi" placeholder="example@upi" />
+    <button class="btn" style="background:#16a34a;" onclick="withdraw()">Withdraw Karein</button>
+    <div class="msg" id="status"></div>
+  </div>
+
+  <script>
+    let points = parseInt(localStorage.getItem('mf_points')) || 500;
+    function updateUI() {
+      document.getElementById('pts').innerText = points;
+      document.getElementById('inr').innerText = (points / 100).toFixed(2);
+      localStorage.setItem('mf_points', points);
+    }
+    function completeTask(id, reward) {
+      points += reward;
+      updateUI();
+      const btn = document.getElementById(id);
+      btn.innerText = "Completed ✓";
+      btn.disabled = true;
+    }
+    function withdraw() {
+      const upi = document.getElementById('upi').value.trim();
+      const status = document.getElementById('status');
+      if (points < 2000) {
+        status.style.color = "#dc2626";
+        status.innerText = "Withdrawal ke liye kam se kam 2000 points chahiye.";
+        return;
+      }
+      if (!upi.includes('@')) {
+        status.style.color = "#dc2626";
+        status.innerText = "Sahi UPI ID daalein.";
+        return;
+      }
+      points -= 2000;
+      updateUI();
+      status.style.color = "#16a34a";
+      status.innerText = "₹20 ki withdrawal request " + upi + " par bhej di gayi hai!";
+    }
+    updateUI();
+  </script>
+
+</body>
+</html>
